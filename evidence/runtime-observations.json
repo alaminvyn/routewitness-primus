@@ -1,0 +1,24 @@
+{
+  "observedOnAsiaDhaka": "2026-12-03",
+  "sdk": "@primuslabs/zktls-core-sdk@0.3.9",
+  "sdkRegistryTarballSha512Integrity": "sha512-FUXhQFjYFLm9BJvstAVSSKAj+dEWptFbB4RwSNhhPAMkK+GMN2teG4Orsx/5PyYqCIecZgY4gocv+JaomoM06Q==",
+  "nodeVersion": "24.22.3",
+  "platform": "darwin-arm64",
+  "pnpmVersion": "11.25.0",
+  "requiredRuntimePackageExtension": "tslib@2.8.1",
+  "standaloneNodeArchiveChecksumMatchedOfficialRelease": true,
+  "primusNodeDiscoveryHttpStatus": 200,
+  "primusWebSocketHandshake": {
+    "/algoproxy": true,
+    "/algorithm-proxy": true,
+    "/algorithm": true
+  },
+  "primusQuotaBeforeSuccessfulCaptures": { "remaining": 100, "expiryTimeMs": null },
+  "primusQuotaAfterCaptures": { "remaining": 97, "expiryTimeMs": null },
+  "candidateHostingHostname": {
+    "hostname": "routewitness.vercel.app",
+    "httpStatus": 404,
+    "message": "DEPLOYMENT_NOT_FOUND"
+  },
+  "hostedProofGenerationTested": false
+}

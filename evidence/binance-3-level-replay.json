@@ -1,0 +1,25 @@
+{
+  "venue": "binance",
+  "source": "https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=20",
+  "signer": "0x5Ed3176045F68617B0958a61ac1868875C98C14d",
+  "signedAttestationTime": "2026-12-03T04:22:22.031Z",
+  "levelsPerSide": 3,
+  "sdkVerified": true,
+  "rejections": [
+    "modified price",
+    "modified quantity",
+    "modified market",
+    "modified source hostname",
+    "modified timestamp",
+    "modified extraction path",
+    "invalid signature",
+    "valid signature from another signer"
+  ],
+  "replay": {
+    "sizeBtc": "0.33984000",
+    "filledLevels": 2,
+    "quoteNotionalUsdt": "20109.7227492000000000",
+    "weightedPriceUsdtPerBtc": "59174.09001059",
+    "independentReproduction": true
+  }
+}

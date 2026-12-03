@@ -1,0 +1,11 @@
+# Stage 1 trust model
+
+RouteWitness uses the Enterprise Core SDK for backend capture with a dedicated Primus Developer Hub project. The App Secret authorizes the capture request. The offline verifier checks the returned attestor signature and needs no app credentials.
+
+The pinned SDK 0.3.9 hashes the request URL, header field, method and body. It also hashes its response field descriptors and signs those hashes together with the data string, recipient, conditions, attestation timestamp and additional parameters. The observed proofs encode the header field as an empty string. Its verifier derives the address from the first signature and compares it to production address `0x5Ed3176045F68617B0958a61ac1868875C98C14d`. RouteWitness treats the signed URL and field descriptors as the binding between a specific market and the values used for replay. The replay also checks the displayed attestor address against the trusted signer. The attestors array itself sits outside the SDK's signed digest.
+
+The Binance depth endpoint returns an update ID and bid/ask levels. The Binance market identity comes from the request's signed `symbol=BTCUSDT` parameter, and `lastUpdateId` is a sequence identifier. The Primus signature covers an attestation execution timestamp. The exchange response body has no snapshot timestamp, so the signature cannot establish the matching engine's snapshot time or guarantee real-time freshness. Kraken's `XBTUSDT` market also quotes in USDT. Its per-level timestamp is distinct from a snapshot-wide capture timestamp.
+
+The local replay harness checks the required signed fields and uses those prices and quantities for a two-level hypothetical buy. Fees and live execution are outside this example. Cross-venue ranking requires an independently tested timestamp-alignment policy.
+
+[SDK verifier](https://github.com/primus-labs/zktls-core-sdk/blob/24b1944f1c53154420649ae9cbe13865d41ab6de/src/index.ts#L924) · [Signed encoding](https://github.com/primus-labs/zktls-core-sdk/blob/24b1944f1c53154420649ae9cbe13865d41ab6de/src/utils.ts#L53) · [Primus attestation structure](https://docs.primuslabs.xyz/enterprise/attestation-structure/) · [Kraken order book](https://docs.kraken.com/api-reference/market-data/get-order-book)

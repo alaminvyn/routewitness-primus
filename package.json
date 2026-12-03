@@ -1,0 +1,11 @@
+{
+  "name": "routewitness-stage1",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@11.25.0",
+  "dependencies": {
+    "@primuslabs/zktls-core-sdk": "0.3.9",
+    "ethers": "5.8.0"
+  }
+}

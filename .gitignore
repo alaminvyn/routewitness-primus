@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+.local/
+.env
+.env.*
+*.zip
+builder-references/
+.vercel/

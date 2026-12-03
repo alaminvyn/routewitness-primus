@@ -1,0 +1,107 @@
+[
+  {
+    "venue": "binance",
+    "levels": 3,
+    "backend": "wasm",
+    "mode": "proxytls",
+    "outcome": "proof-timeout",
+    "code": "00002"
+  },
+  {
+    "venue": "binance",
+    "levels": 3,
+    "backend": "native",
+    "mode": "proxytls",
+    "outcome": "native-load-failed-in-bundled-node",
+    "diagnostic": "macOS library validation Team ID mismatch"
+  },
+  {
+    "venue": "binance",
+    "levels": 3,
+    "backend": "native",
+    "mode": "proxytls",
+    "outcome": "proof-timeout-in-standalone-node",
+    "code": "00002",
+    "offlineStatus": "12",
+    "onlineStatus": "22"
+  },
+  {
+    "venue": "binance",
+    "backend": "native",
+    "mode": "mpctls",
+    "requestedAt": 1796271731435,
+    "completedAt": 1796271742628,
+    "requestedLevelsPerSide": 3,
+    "durationMs": 12289,
+    "attestationFile": "evidence/binance-3-level-attestation.json",
+    "sdkVerified": true,
+    "outcome": "verified",
+    "requestedAtUtc": "2026-12-03T04:22:11.435Z",
+    "completedAtUtc": "2026-12-03T04:22:22.628Z",
+    "signedWithinLocalCaptureInterval": true
+  },
+  {
+    "venue": "kraken",
+    "backend": "native",
+    "mode": "mpctls",
+    "requestedAt": 1796271790804,
+    "completedAt": 1796271816537,
+    "requestedLevelsPerSide": 3,
+    "durationMs": 26825,
+    "attestationFile": "evidence/kraken-3-level-attestation.json",
+    "sdkVerified": true,
+    "outcome": "verified",
+    "requestedAtUtc": "2026-12-03T04:23:10.804Z",
+    "completedAtUtc": "2026-12-03T04:23:36.537Z",
+    "signedWithinLocalCaptureInterval": true
+  },
+  {
+    "venue": "binance",
+    "requestedLevelsPerSide": 20,
+    "backend": "wasm",
+    "mode": "mpctls",
+    "outcome": "no-attestation",
+    "code": "unavailable",
+    "diagnostics": {
+      "initialization": "3",
+      "initializationStatus": "DONE",
+      "offline": "12",
+      "offlineStatus": "RUNNING",
+      "online": "22",
+      "onlineStatus": "RUNNING",
+      "errlog": "0"
+    }
+  },
+  {
+    "venue": "binance",
+    "requestedLevelsPerSide": 3,
+    "backend": "wasm",
+    "mode": "mpctls",
+    "outcome": "no-attestation",
+    "code": "0",
+    "diagnostics": {
+      "initialization": "3",
+      "initializationStatus": "DONE",
+      "offline": "12",
+      "offlineStatus": "RUNNING",
+      "online": "22",
+      "onlineStatus": "RUNNING",
+      "errlog": "0"
+    }
+  },
+  {
+    "venue": "binance",
+    "backend": "native",
+    "mode": "mpctls",
+    "requestedAt": 1796272009571,
+    "completedAt": 1796272022775,
+    "requestedLevelsPerSide": 20,
+    "durationMs": 14294,
+    "attestationFile": "evidence/binance-20-level-attestation.json",
+    "sdkVerified": true,
+    "outcome": "verified",
+    "requestedAtUtc": "2026-12-03T04:26:49.571Z",
+    "completedAtUtc": "2026-12-03T04:27:02.775Z",
+    "signedWithinLocalCaptureInterval": true
+  }
+]
