@@ -1,4 +1,4 @@
-# Reviewer guide
+# RouteWitness user guide
 
 Open [RouteWitness](https://routewitness.vercel.app/) and select Binance or Kraken in the BTC/USDT market. Enter a buy or sell size and an assumed fee in basis points. Expand the depth table to see all signed levels. An order larger than the disclosed side of the book produces a partial fill.
 

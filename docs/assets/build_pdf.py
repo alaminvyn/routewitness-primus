@@ -1,4 +1,4 @@
-"""Build the RouteWitness review PDF from published proof values and screenshots."""
+"""Build the RouteWitness product overview from published proofs and screenshots."""
 
 from pathlib import Path
 
@@ -11,8 +11,8 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-OUT = HERE / "RouteWitness_Primus_Builder_Submission.pdf"
+ROOT = HERE.parent.parent
+OUT = HERE / "RouteWitness_Product_Overview.pdf"
 SITE = "https://routewitness.vercel.app/"
 REPO = "https://github.com/alaminvyn/routewitness-primus"
 W, H = A4
@@ -25,7 +25,7 @@ BLUE = colors.HexColor("#235487")
 NAVY = colors.HexColor("#142338")
 LIGHT = colors.HexColor("#c9dcfa")
 C = canvas.Canvas(str(OUT), pagesize=A4, pageCompression=1)
-C.setTitle("RouteWitness — Primus Builder Submission")
+C.setTitle("RouteWitness — Product and Technical Overview")
 C.setAuthor("RouteWitness")
 C.setSubject("Verifiable trade execution benchmark")
 
@@ -46,7 +46,7 @@ def rule(y):
 
 def footer(page):
     rule(44)
-    text("ROUTEWITNESS  /  PRIMUS BUILDER SUBMISSION", LEFT, 33, 345, size=8, leading=10, color=MUTED, bold=True)
+    text("ROUTEWITNESS", LEFT, 33, 345, size=8, leading=10, color=MUTED, bold=True)
     text(f"{page} / 3", RIGHT - 25, 33, 25, size=8, leading=10, color=MUTED)
     C.showPage()
 
@@ -86,24 +86,22 @@ def proof_row(y, name, depth, when, status, url, replay):
 C.setFillColor(NAVY)
 C.rect(0, H - 257, W, 257, fill=1, stroke=0)
 C.drawImage(str(ROOT / "public/routewitness-logo.png"), LEFT, H - 96, width=38, height=38, mask="auto")
-text("PRIMUS BUILDER SUBMISSION   /   03 DECEMBER 2026", LEFT + 49, H - 70, 445,
-     size=9, leading=12, color=LIGHT, bold=True)
 text("RouteWitness", LEFT, H - 117, RIGHT - LEFT, size=45, leading=53, color=colors.white, bold=True)
 text("Verifiable trade execution benchmark", LEFT, H - 177, 505, size=18, leading=24, color=LIGHT)
 text("Verify the market. Validate the execution estimate.", LEFT, H - 212, 500,
      size=11, leading=15, color=colors.white)
 y = section("The problem", "An execution calculator can estimate slippage from an order book, but a reviewer still needs a way to check where those levels came from. RouteWitness carries market provenance through to a portable estimate that can be verified independently.", H - 284)
-y = section("What RouteWitness adds", "The official narrow-depth pattern becomes a two-venue benchmark with 20 signed levels per side on Binance, three on Kraken, exact fixed-point order fills, and original proof plus calculation in a single wallet-free receipt.", y)
-text("LIVE PRODUCTION PROOFS  /  BTC-USDT SPOT", LEFT, y - 2, 500, size=9, leading=12, color=BLUE, bold=True)
-proof_row(y - 22, "Binance", "20 per side", "05:00:36.639 UTC",
+y = section("Execution on authenticated depth", "RouteWitness benchmarks BTC/USDT spot with 20 signed levels per side on Binance and three on Kraken. It uses exact fixed-point arithmetic and includes the original Primus proof and execution estimate in a portable, wallet-free receipt.", y)
+text("VERIFIED PRODUCTION CAPTURES  /  BTC-USDT SPOT", LEFT, y - 2, 500, size=9, leading=12, color=BLUE, bold=True)
+proof_row(y - 22, "Binance", "20 per side", "03 Dec 2026 · 05:00:36.639 UTC",
           "Production verified. The 0.50 BTC illustrative buy filled completely.",
           REPO + "/blob/main/evidence/binance-production-attestation.json",
           REPO + "/blob/main/evidence/binance-production-receipt.json")
-proof_row(y - 103, "Kraken", "3 per side", "05:05:41.837 UTC",
+proof_row(y - 103, "Kraken", "3 per side", "03 Dec 2026 · 05:05:41.837 UTC",
           "Production verified. The 0.50 BTC illustrative buy filled 0.42 BTC.",
           REPO + "/blob/main/evidence/kraken-production-attestation.json",
           REPO + "/blob/main/evidence/kraken-production-receipt.json")
-link("Open the reviewer workspace", SITE, LEFT, 86)
+link("Open the execution benchmark", SITE, LEFT, 86)
 link("Browse source and evidence", REPO, LEFT + 234, 86)
 footer(1)
 
@@ -113,15 +111,15 @@ y = heading("IMPLEMENTATION", "From exchange depth to receipt",
 y = section("1. Capture and authenticate", "A server-side Node.js function calls the pinned Primus Core SDK 0.3.9 using native MPC-TLS. It can request only the two public BTC/USDT depth endpoints. Before publication, the SDK verifies the attestation and the application checks the signed URL, market, field paths, conditions and production signer.", y)
 y = section("2. Walk the signed book", "Buys consume asks from the lowest price. Sells consume bids from the highest price. Each fill takes the smaller of remaining size and the signed level quantity. An integer accumulator retains 16 decimal places of quote notional. The average price divides this sum by filled BTC. Slippage is measured against midpoint, and fees use the stated basis-point assumption.", y)
 y = section("3. Replay the exact calculation", "The receipt contains the original attestation, authenticated depth, signed time, hypothetical order, fee, algorithm version and outputs. The browser and CLI recover the trusted signer and recompute the quote. Editing a signed price or quantity fails verification. Editing a derived result fails replay.", y)
-y = section("4. Bound live usage", "The Vercel Hobby function keeps the Primus credentials server-side. A private Blob ledger coordinates a single capture at a time with a venue cooldown, an hourly cap, a total attempt cap and cache reuse. The production concurrency test returned one successful capture and one HTTP 429. Anonymous reviewers can verify saved evidence.", y)
+y = section("4. Limit live capture requests", "The Vercel Hobby function keeps the Primus credentials server-side. A private Blob ledger coordinates a single capture at a time with a venue cooldown, an hourly cap, a total attempt cap and cache reuse. The production concurrency test returned one successful capture and one HTTP 429. Saved evidence is available without signing in.", y)
 y = section("Timestamp and comparison limits", "The Primus timestamp identifies the attestation. Binance provides a sequence ID. Kraken provides per-level timestamps. These proofs cannot align exchange snapshot clocks, so the app withholds venue rankings. Verified depth is finite and residual quantity remains unfilled.", y)
 link("Verification and trust model", REPO + "/blob/main/docs/TRUST_MODEL.md", LEFT, y - 2)
 link("Live test report", REPO + "/blob/main/docs/TEST_REPORT.md", LEFT + 240, y - 2)
 footer(2)
 
 # Page 3
-y = heading("REVIEWER HANDOFF", "Verify it yourself",
-            "Start with the public workspace or download either saved receipt. No wallet or developer credentials are needed.")
+y = heading("PRODUCT WALKTHROUGH", "Verify an execution estimate",
+            "Start with the execution benchmark or download either saved receipt. Verification requires no wallet or account credentials.")
 for index, item in enumerate([
     "Select Binance or Kraken and set hypothetical size, direction and fee. For help, open <b>How to use RouteWitness</b>.",
     "Download a receipt and import it in the Evidence section. Check that both the signature and replay pass.",
@@ -134,9 +132,10 @@ text("MOBILE  /  360 PX", RIGHT - 118, y - 15, 118, size=8.5, leading=12, color=
 desktop_bottom = image_fit(HERE / "desktop.png", LEFT, y - 34, 361, 340)
 mobile_bottom = image_fit(HERE / "mobile-360.png", RIGHT - 118, y - 34, 118, 340)
 y = min(desktop_bottom, mobile_bottom) - 12
-y = text("This release estimates hypothetical fills. It carries no trade, custody or account permissions. Builder reference: supplied official November 26 announcement. Newer announcements and current eligibility could not be verified.",
+y = text("All estimates are hypothetical. RouteWitness uses public market data and has no trade, custody or account permissions.",
          LEFT, y, RIGHT - LEFT, size=9.2, leading=13, color=MUTED) - 6
-link("Open reviewer guide", REPO + "/blob/main/docs/REVIEWER_GUIDE.md", LEFT, y)
-link("Open final audit", REPO + "/blob/main/docs/FINAL_AUDIT.md", LEFT + 222, y)
+link("Read the user guide", REPO + "/blob/main/docs/REVIEWER_GUIDE.md", LEFT, y)
+link("Security controls", REPO + "/blob/main/docs/SECURITY.md", LEFT + 177, y)
+link("Product limitations", REPO + "/blob/main/docs/LIMITATIONS.md", LEFT + 350, y)
 footer(3)
 C.save()

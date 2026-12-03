@@ -7,3 +7,7 @@ node_modules/
 builder-references/
 .vercel/
 dist/
+/PROJECT_STATE.md
+/RECOVERY.md
+/docs/FINAL_AUDIT.md
+/submission-assets/

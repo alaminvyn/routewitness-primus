@@ -26,11 +26,11 @@ function Icon({ name }: { name: IconName }) {
 
 type Book = { proof: Attestation; snapshot: Snapshot; origin: 'archive' | 'cache' | 'live' };
 const captureErrors: Record<string, string> = {
-  capture_disabled: 'Live capture is unavailable in this environment.',
-  operator_authorization_required: 'Enter a valid operator access token.',
-  capture_budget_exhausted: 'The capture budget is exhausted. Existing evidence is still available.',
+  capture_disabled: 'Live capture is unavailable.',
+  operator_authorization_required: 'Enter a valid capture token.',
+  capture_budget_exhausted: 'The live capture limit has been reached. Saved evidence is still available.',
   capture_in_progress: 'A market capture is already in progress.',
-  venue_cooldown: 'This venue is cooling down. Try again shortly.',
+  venue_cooldown: 'A capture was recently requested for this venue. Try again shortly.',
   hourly_cap: 'The hourly capture limit has been reached.',
   capture_failed: 'Primus could not return a valid proof. The previous evidence is still available.',
 };
@@ -155,6 +155,7 @@ function SourceEvidence({ book }: { book: Book | undefined }) {
 }
 
 export function App() {
+  const operatorView = new URLSearchParams(location.search).get('view') === 'operator';
   const [venue, setVenue] = useState<Venue>('binance');
   const [books, setBooks] = useState<Partial<Record<Venue, Book>>>({});
   const [bookErrors, setBookErrors] = useState<Partial<Record<Venue, string>>>({});
@@ -173,14 +174,16 @@ export function App() {
         if (current) setBooks((prior) => ({ ...prior, [item]: book }));
       }).catch(() => { if (current) setBookErrors((prior) => ({ ...prior, [item]: loadFailure })); });
     }
-    void fetch('/api/status').then((response) => response.json()).then((status) => {
-      if (current) setCaptureEnabled(status.liveCaptureEnabled === true);
-    }).catch(() => {});
+    if (operatorView) {
+      void fetch('/api/status').then((response) => response.json()).then((status) => {
+        if (current) setCaptureEnabled(status.liveCaptureEnabled === true);
+      }).catch(() => {});
+    }
     const interval = setInterval(() => setNow(Date.now()), 10_000);
     const trackSection = () => setSection(location.hash || '#benchmark');
     window.addEventListener('hashchange', trackSection);
     return () => { current = false; clearInterval(interval); window.removeEventListener('hashchange', trackSection); };
-  }, []);
+  }, [operatorView]);
 
   const book = books[venue];
   const age = book ? attestationAge(book.snapshot, now).status : null;
@@ -213,7 +216,7 @@ export function App() {
     <header className="site-header">
       <div className="container header-content">
         <a className="brand" href="#benchmark"><img src="/routewitness-logo.svg" width="34" height="34" alt="" />RouteWitness</a>
-        <nav aria-label="Workspace sections">
+        <nav aria-label="Product navigation">
           {[['#benchmark', 'Benchmark'], ['#compare', 'Venues'], ['#evidence', 'Evidence']].map(([url, text]) =>
             <a key={url} href={url} className={section === url ? 'active' : ''} aria-current={section === url ? 'location' : undefined}>{text}</a>)}
         </nav>
@@ -224,7 +227,7 @@ export function App() {
     <main className="container">
       <section id="benchmark" className="workspace" aria-labelledby="benchmark-title">
         <div className="hero">
-          <div><h1 id="benchmark-title">Benchmark workspace</h1>
+          <div><h1 id="benchmark-title">Execution benchmark</h1>
             <p>Estimate hypothetical execution from independently verifiable order books.</p>
           </div>
           <a className="button secondary hero-action" href="#evidence">Verify a receipt <Icon name="arrow" /></a>
@@ -243,8 +246,8 @@ export function App() {
           </div>
         </div>
 
-        {captureEnabled && <details className="operator-panel">
-          <summary>Operator capture</summary>
+        {operatorView && captureEnabled && <details className="operator-panel">
+          <summary>Live market capture</summary>
           <div className="operator-fields">
             <label>Capture token <input type="password" autoComplete="off" value={operatorToken} onChange={(event) => setOperatorToken(event.target.value)} /></label>
             <button className="button secondary" onClick={() => { void refresh(); }} disabled={busy || !operatorToken.trim()}>
