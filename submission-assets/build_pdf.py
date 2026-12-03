@@ -123,13 +123,13 @@ footer(2)
 y = heading("REVIEWER HANDOFF", "Verify it yourself",
             "Start with the public workspace or download either saved receipt. No wallet or developer credentials are needed.")
 for index, item in enumerate([
-    "Select Binance or Kraken and set hypothetical size, direction and fee.",
+    "Select Binance or Kraken and set hypothetical size, direction and fee. For help, open <b>How to use RouteWitness</b>.",
     "Download a receipt and import it in the Evidence section. Check that both the signature and replay pass.",
     "Change a derived total in a copy and import it again. The independent replay rejects the change.",
 ], start=1):
     y = text(f"<b>{index}.</b> {item}", LEFT, y, RIGHT - LEFT, size=10.2, leading=15, color=MUTED) - 7
 rule(y - 3)
-text("DESKTOP  /  1440 PX", LEFT, y - 15, 310, size=8.5, leading=12, color=BLUE, bold=True)
+text("DESKTOP  /  1920 PX", LEFT, y - 15, 310, size=8.5, leading=12, color=BLUE, bold=True)
 text("MOBILE  /  360 PX", RIGHT - 118, y - 15, 118, size=8.5, leading=12, color=BLUE, bold=True)
 desktop_bottom = image_fit(HERE / "desktop.png", LEFT, y - 34, 361, 340)
 mobile_bottom = image_fit(HERE / "mobile-360.png", RIGHT - 118, y - 34, 118, 340)

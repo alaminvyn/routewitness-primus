@@ -291,13 +291,13 @@ export function App() {
           <p>Authenticate the market data, then check the calculation independently.</p></div></div>
         <div className="evidence-grid"><ReceiptVerifier /><SourceEvidence book={book} /></div>
         <details className="reviewer">
-          <summary>Reviewer guide</summary>
+          <summary>How to use RouteWitness</summary>
           <ol>
             <li>Select a venue and enter a hypothetical buy or sell size and fee assumption.</li>
             <li>Download the receipt and import it above to verify the original attestation and reproduce the estimate.</li>
             <li>Check the source and signed time. Archived proofs remain verifiable. Binance provides an update ID and Kraken provides per-level timestamps.</li>
           </ol>
-          <p>The exchange supplies the signed prices and quantities. The order size and assumed fee come from your inputs. The estimate uses only signed liquidity and represents a hypothetical fill.</p>
+          <p>The exchange supplies market data, and Primus authenticates the captured prices and quantities. The order size and assumed fee come from your inputs. The estimate uses only signed liquidity and represents a hypothetical fill.</p>
         </details>
       </section>
     </main>
