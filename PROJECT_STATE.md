@@ -1,12 +1,8 @@
 # RouteWitness project state
 
-## Stage 1 — Conditional pass
+- **Stage 1.** Verified Binance and Kraken locally with the native Primus Core SDK. The local feasibility checkpoint is commit `0a8857d`.
+- **Hosting feasibility.** A single proof passed the one-shot Vercel Hobby sandbox test at 10:36 Dhaka time, within the approved 20-minute window. The sandbox was stopped.
+- **Stages 2–4.** The core benchmark, receipt verifier and responsive frontend are implemented. Production is on Vercel Hobby with private, durable quota state. Both venue integrations generated genuine production proofs.
+- **Stage 5.** The submission package is prepared. Current Builder eligibility and newer announcements are unconfirmed. The owner controls any Discord submission.
 
-On December 3, 2026, the official Primus Core SDK generated and verified genuine BTC/USDT attestations for Binance and Kraken, with 20 signed levels per side on Binance and three on Kraken. Offline replay reproduced a hypothetical two-level buy from each proof and rejected signed-field changes and unauthorized signers.
-
-Free-host end-to-end capture remains unverified. Vercel Hobby is a candidate for a personal, non-commercial deployment and the proposed hostname returned `DEPLOYMENT_NOT_FOUND` at the time of the check. The successful tests used native MPC-TLS, and Vercel's Amazon Linux build image is outside the SDK's automatic native build configuration. The project is at the owner approval checkpoint for Stage 2 and a hosted proof test using the project's credentials.
-
-- [Live test report](docs/TEST_REPORT.md)
-- [Capture observations](evidence/capture-results.json)
-- [Trust model](docs/TRUST_MODEL.md)
-- [Recovery](RECOVERY.md)
+[Production](https://routewitness.vercel.app/) · [Public source](https://github.com/alaminvyn/routewitness-primus) · [Test report](docs/TEST_REPORT.md) · [Final audit](docs/FINAL_AUDIT.md) · [Recovery](RECOVERY.md)

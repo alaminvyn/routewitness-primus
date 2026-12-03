@@ -1,0 +1,16 @@
+{
+  "origin": "https://routewitness.vercel.app",
+  "capture": "native-mpctls",
+  "venue": "binance",
+  "signedDepthPerSide": 20,
+  "concurrentRequestStatuses": [
+    200,
+    429
+  ],
+  "operatorCacheHit": true,
+  "publicProofMatches": true,
+  "elapsedMs": 13546,
+  "attestationTimeMs": 1796274036639,
+  "exchangeSnapshotTimeMs": null,
+  "attestationFile": "evidence/binance-production-attestation.json"
+}

@@ -1,7 +1,7 @@
 # Stage 1 live test report
 
 **Date:** December 3, 2026 (Asia/Dhaka)
-**Gate:** Conditional pass. The live proof, signer verification, authenticated replay and tamper checks passed for both venues on a local runtime. A live free-host capture remains unverified.
+**Stage 1 checkpoint:** Conditional pass at the local checkpoint. The later hosted feasibility test and both production captures passed, as recorded below.
 
 ## Endpoint access
 
@@ -26,7 +26,7 @@ The raw public JSON bodies and selected HTTP headers are in [evidence](../eviden
 | Signed timestamp | PASS. Each signed attestation time fell inside its observed local capture interval. A 1 ms change failed verification | [Capture times](../evidence/capture-results.json) |
 | Price, quantity, extraction path and signature changes | PASS. Each mutation was rejected on both genuine proofs | [Binance replay](../evidence/binance-3-level-replay.json), [Kraken replay](../evidence/kraken-3-level-replay.json) |
 | Independently reproducible depth-based estimate | PASS. The offline replay walked the authenticated asks using scaled integers. A separate ethers BigNumber calculation reproduced the exact quote notional for the sample order | [Replay source](../stage1/replay.cjs) |
-| Hosted proof generation | UNCONFIRMED. See the hosting check below | |
+| Hosted proof generation at the Stage 1 checkpoint | UNCONFIRMED at that checkpoint. The later hosted and production tests passed | |
 
 The initial Binance proof was signed at 10:22:22.031 Dhaka time. Its 0.33984000 BTC buy filled two levels, with a quote notional of 20,109.72274920 USDT and a depth-weighted price of 59,174.09001059 USDT per BTC. The full 20-level Binance proof was signed at 10:27:02.285 Dhaka time. Its 0.27981500 BTC buy filled two levels at 59,145.03001447 USDT per BTC. The Kraken proof was signed at 10:23:36.325 Dhaka time. Its 0.18800000 BTC example filled two levels, with a quote notional of 11,097.52540000 USDT and a depth-weighted price of 59,029.39042553 USDT per BTC. These examples establish reproducibility at each venue. A cross-venue ranking requires equivalent hypothetical inputs and a freshness policy.
 
@@ -47,4 +47,21 @@ The Vercel Hobby plan offers Node.js 24.x and up to 300 seconds for Node functio
 
 ## Builder reference
 
-The private November 26, 2026 Builder announcement recommends a document attachment in `#builders-help` and describes weekly reviews that consider integration beyond existing templates, practical utility, completeness and UI. The reference archive stays outside version control. Submission and current eligibility checks belong to the later submission stage.
+The private November 26, 2026 Builder announcement recommends a document attachment in `#builders-help` and describes weekly reviews that consider integration beyond existing templates, practical utility, completeness and UI. The reference archive stays outside version control. The owner directed us to use this supplied reference and skip Discord login. Newer announcements and current eligibility could not be verified.
+
+## Hosted feasibility and final production
+
+The no-ports Vercel Hobby sandbox ran Ubuntu x86-64 and Node 24.23.0. Its native three-level Binance proof completed in 12.135 s. Two concurrent loopback requests yielded a proof and a 429. A third request reused the cached result. The sandbox was stopped after its original proof was retrieved. [Hosted proof](../evidence/binance-3-level-attestation-hosted.json) · [Observation](../evidence/hosted-proof-observation.json)
+
+| Check | Observed result | Evidence |
+|---|---|---|
+| Production Binance | PASS. Native MPC-TLS, 20 levels per side. One concurrent request returned 429. Operator cache and anonymous read returned the same proof | [Capture observation](../evidence/production-observation.json), [independent replay](../evidence/binance-production-replay.json) |
+| Production Kraken | PASS. Native MPC-TLS, three levels per side with signed per-level timestamps. Anonymous read returned the same proof | [Capture observation](../evidence/kraken-production-observation.json), [independent replay](../evidence/kraken-production-replay.json) |
+| Anonymous access and capture authorization | PASS. Private Brave window loaded both venues. An unauthorized production capture returned 401 and an unsupported venue returned 404 | [Production app](https://routewitness.vercel.app/) |
+| Desktop and 360 px mobile | PASS. On desktop, switching venues and selling produced the expected partial Kraken fill. At 360 px, switching to buy updated the estimate and cost fields. Production was captured at both widths | [Desktop](../submission-assets/desktop.png), [mobile](../submission-assets/mobile-360.png) |
+| Receipt browser round trip | PASS. A downloaded Kraken receipt verified after reimport. Changing the execution output caused the browser to reject a separate receipt | [Sample production receipt](../evidence/kraken-production-receipt.json) |
+| Automated suite | PASS. Seven cases cover genuine proof fixtures, signature and source tampering, fixed-point buy/sell, partial fills, receipt replay, time policy, persistent reservations and HTTP errors. The HTTP provider in that test is mocked with real proof bytes | [Test source](../tests/core.test.ts) |
+
+Production ledgers use conditional writes. The first production Kraken call returned 500 before reservation because Vercel's read supplied a weak ETag and the write required the strong ETag. The version value was confirmed against the metadata API, normalized, and Kraken subsequently completed in 13.336 seconds. The earlier Binance production run completed in 13.546 seconds including cache and public read verification. The production proofs are 305.198 seconds apart and must be interpreted individually.
+
+Vercel Hobby is restricted to personal, non-commercial use. It includes 4 CPU hours, 360 GB-hours of memory and one million function invocations per month. The production function is configured for 120 seconds and the worker has a 105-second limit. Hobby Blob includes 1 GB storage, 10,000 simple operations, 2,000 advanced operations and 10 GB data transfer within its included usage. Primus reported **93** trial attestations remaining after the production tests. [Vercel plan](https://vercel.com/docs/plans/hobby) · [Function limits](https://vercel.com/docs/functions/limitations) · [Blob usage](https://vercel.com/docs/vercel-blob/usage-and-pricing)

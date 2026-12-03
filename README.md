@@ -1,10 +1,34 @@
 # RouteWitness
 
-RouteWitness investigates whether a reviewer can authenticate public market depth and independently reproduce a hypothetical execution estimate. This workspace contains the **Stage 1 feasibility checkpoint**.
+**Verify the market. Validate the execution estimate.**
 
-- [Project state](PROJECT_STATE.md) records the gate and approval status.
-- [Live test report](docs/TEST_REPORT.md) records observed outcomes and evidence.
-- [Trust model](docs/TRUST_MODEL.md) explains the signed inputs and signer check.
-- [Recovery](RECOVERY.md) gives commands to repeat capture and offline replay.
+RouteWitness is a wallet-free BTC/USDT pre-trade execution benchmark. It authenticates public Binance and Kraken depth with Primus zkTLS, simulates hypothetical orders against signed liquidity, and exports receipts reviewers can verify independently.
 
-The proof harness is limited to the predefined BTC/USDT public order books. It requires no exchange keys, wallet, or trade access.
+[Production application](https://routewitness.vercel.app/) · [Reviewer guide](docs/REVIEWER_GUIDE.md) · [Test report](docs/TEST_REPORT.md) · [Final audit](docs/FINAL_AUDIT.md) · [Builder submission PDF](submission-assets/RouteWitness_Primus_Builder_Submission.pdf)
+
+## Try the evidence
+
+- [Production Binance proof](evidence/binance-production-attestation.json) and [replayable receipt](evidence/binance-production-receipt.json)
+- [Production Kraken proof](evidence/kraken-production-attestation.json) and [replayable receipt](evidence/kraken-production-receipt.json)
+- [Desktop view](submission-assets/desktop.png) and [360 px mobile view](submission-assets/mobile-360.png)
+
+A signed attestation time identifies when Primus attested the response. It does not establish the exact exchange snapshot time. The app withholds venue rankings and marks partial fills when disclosed liquidity is exhausted.
+
+## Run locally
+
+Use standalone Node.js 24 and pnpm 11.25.0.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build
+pnpm start
+```
+
+Open the local server at `http://127.0.0.1:8787`. The archive and receipt verifier work without credentials. See [recovery](RECOVERY.md) to enable operator capture or restore production.
+
+```sh
+pnpm test
+pnpm verify evidence/binance-production-receipt.json
+```
+
+[Architecture](docs/ARCHITECTURE.md) · [Trust model](docs/TRUST_MODEL.md) · [Security](docs/SECURITY.md) · [Limitations](docs/LIMITATIONS.md) · [Project state](PROJECT_STATE.md)

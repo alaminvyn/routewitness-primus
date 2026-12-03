@@ -1,0 +1,89 @@
+{
+  "recipient": "0x0000000000000000000000000000000000000000",
+  "request": {
+    "url": "https://data-api.binance.vision/api/v3/depth?symbol=BTCUSDT&limit=20",
+    "header": "",
+    "method": "GET",
+    "body": ""
+  },
+  "reponseResolve": [
+    {
+      "keyName": "lastUpdateId",
+      "parseType": "",
+      "parsePath": "$.lastUpdateId"
+    },
+    {
+      "keyName": "bids_0_price",
+      "parseType": "",
+      "parsePath": "$.bids[0][0]"
+    },
+    {
+      "keyName": "bids_0_quantity",
+      "parseType": "",
+      "parsePath": "$.bids[0][1]"
+    },
+    {
+      "keyName": "bids_1_price",
+      "parseType": "",
+      "parsePath": "$.bids[1][0]"
+    },
+    {
+      "keyName": "bids_1_quantity",
+      "parseType": "",
+      "parsePath": "$.bids[1][1]"
+    },
+    {
+      "keyName": "bids_2_price",
+      "parseType": "",
+      "parsePath": "$.bids[2][0]"
+    },
+    {
+      "keyName": "bids_2_quantity",
+      "parseType": "",
+      "parsePath": "$.bids[2][1]"
+    },
+    {
+      "keyName": "asks_0_price",
+      "parseType": "",
+      "parsePath": "$.asks[0][0]"
+    },
+    {
+      "keyName": "asks_0_quantity",
+      "parseType": "",
+      "parsePath": "$.asks[0][1]"
+    },
+    {
+      "keyName": "asks_1_price",
+      "parseType": "",
+      "parsePath": "$.asks[1][0]"
+    },
+    {
+      "keyName": "asks_1_quantity",
+      "parseType": "",
+      "parsePath": "$.asks[1][1]"
+    },
+    {
+      "keyName": "asks_2_price",
+      "parseType": "",
+      "parsePath": "$.asks[2][0]"
+    },
+    {
+      "keyName": "asks_2_quantity",
+      "parseType": "",
+      "parsePath": "$.asks[2][1]"
+    }
+  ],
+  "data": "{\"asks_0_price\":\"59009.04000000\",\"asks_0_quantity\":\"4.82747000\",\"asks_1_price\":\"59009.34000000\",\"asks_1_quantity\":\"0.00017000\",\"asks_2_price\":\"59009.72000000\",\"asks_2_quantity\":\"0.00017000\",\"bids_0_price\":\"59009.03000000\",\"bids_0_quantity\":\"1.07621000\",\"bids_1_price\":\"59009.02000000\",\"bids_1_quantity\":\"0.00081000\",\"bids_2_price\":\"59008.50000000\",\"bids_2_quantity\":\"0.00010000\",\"lastUpdateId\":\"104159179784\"}",
+  "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.lastUpdateId\",\"reveal_id\":\"lastUpdateId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.bids[0][0]\",\"reveal_id\":\"bids_0_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.bids[0][1]\",\"reveal_id\":\"bids_0_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.bids[1][0]\",\"reveal_id\":\"bids_1_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.bids[1][1]\",\"reveal_id\":\"bids_1_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.bids[2][0]\",\"reveal_id\":\"bids_2_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.bids[2][1]\",\"reveal_id\":\"bids_2_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.asks[0][0]\",\"reveal_id\":\"asks_0_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.asks[0][1]\",\"reveal_id\":\"asks_0_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.asks[1][0]\",\"reveal_id\":\"asks_1_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.asks[1][1]\",\"reveal_id\":\"asks_1_quantity\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.asks[2][0]\",\"reveal_id\":\"asks_2_price\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.asks[2][1]\",\"reveal_id\":\"asks_2_quantity\"}]",
+  "timestamp": 1796272589285,
+  "additionParams": "{\"algorithmType\":\"mpctls\"}",
+  "attestors": [
+    {
+      "attestorAddr": "0x5ed3176045f68617b0958a61ac1868875c98c14d",
+      "url": "https://primuslabs.xyz"
+    }
+  ],
+  "signatures": [
+    "0x85d40e2ce92897a62d92186f981825a3ae27c7fb9c24c50a6bb408ba5003f68e10d54a88f790fab0f5737200f2dfe29d34c1848210398d4eb96bc7e6cdb4b9a31b"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "venue": "kraken",
+  "source": "https://api.kraken.com/0/public/Depth?pair=XBTUSDT&count=20",
+  "signer": "0x5Ed3176045F68617B0958a61ac1868875C98C14d",
+  "signedAttestationTime": "2026-12-03T05:05:41.837Z",
+  "levelsPerSide": 3,
+  "sdkVerified": true,
+  "rejections": [
+    "modified price",
+    "modified quantity",
+    "modified market",
+    "modified source hostname",
+    "modified timestamp",
+    "modified extraction path",
+    "invalid signature",
+    "valid signature from another signer"
+  ],
+  "replay": {
+    "sizeBtc": "0.02850000",
+    "filledLevels": 2,
+    "quoteNotionalUsdt": "1668.7238500000000000",
+    "weightedPriceUsdtPerBtc": "58551.71403509",
+    "independentReproduction": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "production": "https://routewitness.vercel.app",
+  "homepage": 200,
+  "apiStatus": 200,
+  "verifiedAnonymousVenueCaches": [
+    "binance",
+    "kraken"
+  ],
+  "unauthorizedCapture": 401,
+  "unsupportedVenue": 404,
+  "cspPresent": true,
+  "knownCredentialValuesAbsentFromServedHtmlAndJs": true,
+  "newPrimusAttestationsUsed": 0
+}

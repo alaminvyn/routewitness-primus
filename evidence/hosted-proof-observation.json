@@ -1,0 +1,27 @@
+{
+  "provider": "Vercel Hobby",
+  "environment": "nonpersistent Sandbox",
+  "region": "iad1",
+  "portsExposed": 0,
+  "proofTimeoutMs": 110000,
+  "kind": "hosted-capture",
+  "statuses": {
+    "binance": 200,
+    "kraken": 200
+  },
+  "attempts": 1,
+  "concurrentRequestStatus": 429,
+  "replayCacheHit": true,
+  "platform": "linux",
+  "arch": "x64",
+  "nodeVersion": "v24.23.0",
+  "venue": "binance",
+  "backend": "native",
+  "mode": "mpctls",
+  "requestedAt": 1796272579208,
+  "completedAt": 1796272589959,
+  "requestedLevelsPerSide": 3,
+  "durationMs": 12135,
+  "attestationFile": "evidence/binance-3-level-attestation-hosted.json",
+  "sdkVerified": true
+}

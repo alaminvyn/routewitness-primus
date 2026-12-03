@@ -1,0 +1,10 @@
+{
+  "venue": "kraken",
+  "status": 200,
+  "elapsedMs": 13336,
+  "attestationTimeMs": 1796274341837,
+  "exchangeSnapshotTimeMs": null,
+  "signedDepthPerSide": 3,
+  "publicProofMatches": true,
+  "attestationFile": "evidence/kraken-production-attestation.json"
+}

@@ -6,3 +6,4 @@ node_modules/
 *.zip
 builder-references/
 .vercel/
+dist/

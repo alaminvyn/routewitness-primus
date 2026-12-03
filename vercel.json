@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["iad1"],
+  "installCommand": "pnpm install --frozen-lockfile --ignore-scripts",
+  "buildCommand": "pnpm build && node hosting/build-native.cjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/market.ts": {
+      "maxDuration": 120,
+      "includeFiles": "{server/**,shared/**,evidence/*attestation.json,node_modules/.pnpm/@primuslabs+zktls-core-sdk@*/node_modules/@primuslabs/zktls-core-sdk/{build/Release/**,dist/**}}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/status", "destination": "/api/market?route=status" },
+    { "source": "/api/books/binance", "destination": "/api/market?route=binance" },
+    { "source": "/api/books/kraken", "destination": "/api/market?route=kraken" },
+    { "source": "/api/books/binance/capture", "destination": "/api/market?route=binance%2Fcapture" },
+    { "source": "/api/books/kraken/capture", "destination": "/api/market?route=kraken%2Fcapture" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'" }
+    ] }
+  ]
+}
